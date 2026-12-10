@@ -73,6 +73,38 @@ MODIFY FirstName VARCHAR(50) NOT NULL;
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
 
+ALTER TABLE Branches
+ADD PRIMARY KEY (BranchID);
+
+Alter table Accounts
+add column BranchID int;
+
+alter table Accounts
+add constraint FK_Accounts_Branches
+Foreign key (BranchID)
+References Branches(BranchID);
+
+Alter table Accounts
+add Primary key (AccountID);
+
+Alter table Transactions
+add column AccountID Int;
+
+alter table Transactions
+add constraint FK_Accounts_Transactions
+Foreign key (AccountID)
+References Accounts(AccountID);
+
+Alter table Loans
+add column Customer_id int;
+
+alter table Loans
+add constraint FK_Customer_Loans
+Foreign key (Customer_id)
+References Customers(Customer_id);
+
+
+
 
 
 
