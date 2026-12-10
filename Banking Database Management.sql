@@ -103,6 +103,126 @@ add constraint FK_Customer_Loans
 Foreign key (Customer_id)
 References Customers(Customer_id);
 
+-- ======= Lab3 ========
+
+Insert into customers(
+Customer_id, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+values (
+101, 'Rahul', 'Sharma', 'rahul@gmail.com', '5689324515', '2005-05-15');
+
+Insert into customers(
+Customer_id, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+values (
+102, 'Namrata', 'Waidande', 'Namrata@gmail.com', '8888888888', '2005-06-22');
+
+Insert into customers(
+Customer_id, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+values (
+103, 'Yogini', 'Bhamari', 'Yogini@gmail.com', '7777777777', '2005-08-09');
+
+Insert into customers(
+Customer_id, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+values (
+104, 'Yashraj', 'Waidande', 'Yashraj@gmail.com', '6666666666', '2005-04-23');
+
+Insert into customers(
+Customer_id, FirstName, LastName, Email, PhoneNo, DateOfBirth)
+values (
+105, 'Ved', 'Galgate', 'Ved@gmail.com', '5555555555', '2005-03-11');
+
+Insert into Accounts
+( AccountID, Customer_id, AccountType, Balance)
+values(201, 101, 'Savings', '25000'),
+(202, 102, 'Savings', '55000'),
+(203, 103, 'Savings', '66000'),
+(204, 104, 'Savings', '7000'),
+(205, 105, 'Savings', '44000');
+
+update Accounts
+Set BranchID= 301;
+
+ 
+Select * from Accounts;
+
+Insert into Branches
+(BranchID, BranchNmae, BranchAddress, BranchPhone)
+Values (301, 'Pune Branch', 'Katraj', '4444444444'),
+(302, 'Pune Branch', 'FC road', '7777777777'),
+(303,'Pune Branch','Laxmi Nagar', '5555555555'),
+(304, 'Pune Branch','Pisoli','8888888888'),
+(305, 'Pune Branch', 'Bhavani Peth', '9999999999');
+
+Insert into Transactions
+(TransactionID, TransactionDate ,Amount ,TransactinType, AccountID)
+values(401, '2005-04-15', 56000, 'Deposit',201),
+(402, '2005-04-15', 6000, 'Deposit',201),
+(403, '2005-04-15', 5600, 'Withdraw',201),
+(404, '2005-04-15', 56560, 'Withdraw',201),
+(405, '2005-04-15', 564400, 'Deposit',201);
+
+Select * from Loans;
+
+Insert into Loans
+(LoanID, LoanAmount, InterestRate, StartDate, EndDate, Customer_id)
+Values(501, '1000000', 5, '2026-06-15', '2026-08-15',101),
+(502, '1000000', 5, '2026-06-15', '2026-08-15',102),
+(503, '6600000', 4, '2026-06-15', '2026-08-15',103),
+(504, '500000', 3, '2026-06-15', '2026-08-15',103),
+(505, '1000000', 5, '2026-06-15', '2026-08-15',105);
+
+
+Set SQL_SAFE_UPDATES=0;
+
+Update Customers
+SET PhoneNO='9999999999'
+Where Customer_id = 101;
+
+Select * from Customers 
+Where Customer_id = 101;
+
+Update Customers
+Set Email='rahul.sharma@gmail.com'
+where Customer_id = 101;
+
+Select * from Customers 
+Where Customer_id = 101;
+
+Update Accounts
+SET Balance= 30000
+where AccountID= 201;
+
+Select * from Accounts;
+
+Delete from Transactions
+where TransactionID= 404;
+
+SELECT * from Transactions;
+
+Delete From Accounts
+where AccountID = 202;
+
+Select * from Accounts;
+
+Delete from Transactions
+where TransactionID= 402;
+
+Select * from Transactions;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
