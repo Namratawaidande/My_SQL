@@ -620,3 +620,31 @@ ON a.AccountID = t.AccountID
 WHERE a.Balance > 30000
 ORDER BY a.Balance DESC;
 
+SELECT AVG(Amount) FROM Transactions;
+
+SELECT *
+FROM Transactions
+WHERE Amount >
+(SELECT AVG(Amount) FROM Transactions);
+
+SELECT
+AccountID, AccountType, Balance, Customer_id
+FROM Accounts
+WHERE Balance >
+(SELECT AVG(Balance) FROM Accounts)
+ORDER BY Balance DESC;
+
+SELECT
+AccountID, AccountType, Balance, Customer_id
+FROM Accounts
+WHERE AccountID IN
+(SELECT AccountID
+FROM Transactions
+WHERE TransactinType = 'Deposit');
+
+SELECT
+AccountID, AccountType, Balance, Customer_id
+FROM Accounts
+WHERE Balance =
+(SELECT MAX(Balance) FROM Accounts);
+
